@@ -12,7 +12,15 @@ object Main extends App {
   //val grid: Grid = new Grid(mainWindow)
 
   // test second constructor
-  val grid: Grid = new Grid(mainWindow, 800, 20)
+  val gridSize: Int = 800
+  val numberTile: Int = 20
+  val tileSide: Int = gridSize / numberTile
 
+  val grid: Grid = new Grid(mainWindow, gridSize, numberTile, tileSide)
   grid.constructGrid()
+  grid.gridOfTile(0)(2).isBlocked = true
+
+  val playerDiam = 20
+  val player: Player = new Player(mainWindow, playerDiam, grid.gridOfTile(4)(2).centerX - playerDiam/2, grid.gridOfTile(4)(2).centerY - playerDiam/2)
+  player.drawPlayer()
 }
