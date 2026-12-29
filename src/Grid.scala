@@ -94,4 +94,21 @@ class Grid(val window: FunGraphics, val squareSide: Int, val numberTile: Int, va
       }
     }
   }
+ // en m'inspirant du Theater
+  override def toString(): String ={
+    var display: String =""
+    for (i<-gridOfTile.indices) {
+      for(j<-gridOfTile(i).indices){
+        if (gridOfTile (i)(j).isBlocked == true){
+          display+= " X "
+        }
+        else {
+          display+= " . "
+        }
+      }
+      display+="\n"
+
+    }
+    display
+  }
 }

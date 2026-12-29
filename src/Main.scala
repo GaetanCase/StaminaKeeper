@@ -60,5 +60,7 @@ object Main extends App {
   val player: Player = new Player(mainWindow, playerDiam, grid.gridOfTile(4)(2).centerX - playerDiam / 2, grid.gridOfTile(4)(2).centerY - playerDiam / 2)
   player.drawPlayer()
 
+  println(grid)
+
 
 }
