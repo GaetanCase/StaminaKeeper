@@ -18,6 +18,7 @@ class Grid(val window: FunGraphics, val squareSide: Int, val numberTile: Int, va
    */
   def this(window: FunGraphics, squareSide: Int, numberTile: Int, tileSide: Int) = this(window, squareSide, numberTile, tileSide, 100, 100)
 
+
   def constructGrid(): Unit = {
     window.setColor(Color.lightGray)
     window.drawFillRect(positionX, positionY, squareSide, squareSide)
@@ -110,5 +111,33 @@ class Grid(val window: FunGraphics, val squareSide: Int, val numberTile: Int, va
 
     }
     display
+  }
+}
+
+object Grid {
+
+  def cleanTile(window: FunGraphics, tile: Tile): Unit = {
+    window.setColor(Color.lightGray)
+    window.drawFillRect(tile.posX, tile.posY, tile.size, tile.size)
+
+    window.setColor(Color.BLACK)
+    window.drawRect(tile.posX, tile.posY, tile.size, tile.size)
+  }
+
+  def getTile(gridOfTile: Array[Array[Tile]], oldTile: Tile, direction: Char): Tile={
+    for((tileLine, i) <- gridOfTile.zipWithIndex){
+      for((tile, j) <- tileLine.zipWithIndex){
+        if(tile == oldTile){
+          direction match {
+            case 'u' => return gridOfTile(i)(j-1)
+            case 's' => return gridOfTile(i)(j+1)
+            case 'a' => return gridOfTile(i-1)(j)
+            case 'd' => return gridOfTile(i+1)(j)
+          }
+        }
+      }
+    }
+
+    oldTile
   }
 }

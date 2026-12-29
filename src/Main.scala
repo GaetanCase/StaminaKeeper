@@ -1,5 +1,8 @@
 import hevs.graphics.FunGraphics
 
+import java.awt.Color
+import java.awt.event.{KeyEvent, KeyListener}
+
 object Main extends App {
 
   // Size of the main window
@@ -56,9 +59,54 @@ object Main extends App {
   println(grid.gridOfTile(2)(3).isBlocked)
 
 
+
   val playerDiam = 20
-  val player: Player = new Player(mainWindow, playerDiam, grid.gridOfTile(4)(2).centerX - playerDiam / 2, grid.gridOfTile(4)(2).centerY - playerDiam / 2)
-  player.drawPlayer()
+  var tile = grid.gridOfTile(4)(2)
+  var oldTile = tile
+  val player: Player = new Player(mainWindow, playerDiam, tile)
+  player.drawPlayer(tile)
+
+  var key : KeyListener = new KeyListener {
+
+    override def keyTyped(e: KeyEvent): Unit = {}
+
+    override def keyPressed(e: KeyEvent): Unit = {
+      println(s"vous avez appuyé sur ${e.getKeyCode}")
+
+      oldTile = tile
+
+      e.getKeyCode match {
+        // code for w or up arrow key
+        case 87 | 38 => println("up")
+          tile = Grid.getTile(grid.gridOfTile, tile, 'u')
+
+          // code for s or down arrow key
+        case 83 | 40 => println("down")
+          tile = Grid.getTile(grid.gridOfTile, tile, 's')
+
+          // code for a or left arrow key
+        case 65 | 37 => println("left")
+          tile = Grid.getTile(grid.gridOfTile, tile, 'a')
+
+          // code for d or right arrow key
+        case 68 | 39 => println("right")
+          tile = Grid.getTile(grid.gridOfTile, tile, 'd')
+
+          // other code key
+        case _ => print("not correct")
+      }
+
+      if(!tile.isBlocked){
+        player.move(tile, oldTile)
+      }else{
+        tile = oldTile
+        println("it's blocked")
+      }
+    }
+    override def keyReleased(e: KeyEvent): Unit = {}
+  }
+
+  mainWindow.setKeyManager(key)
 
   println(grid)
 
