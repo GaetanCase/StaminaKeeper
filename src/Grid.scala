@@ -2,7 +2,7 @@ import hevs.graphics.FunGraphics
 
 import java.awt.Color
 
-class Grid (val window: FunGraphics, val squareSide: Int, val numberTile: Int, val tileSide: Int,val positionX: Int, val positionY: Int) {
+class Grid(val window: FunGraphics, val squareSide: Int, val numberTile: Int, val tileSide: Int, val positionX: Int, val positionY: Int) {
 
   val gridOfTile: Array[Array[Tile]] = Array.ofDim(numberTile, numberTile)
 
@@ -12,7 +12,7 @@ class Grid (val window: FunGraphics, val squareSide: Int, val numberTile: Int, v
    * Creates a grid with a specified size and number of tiles.
    * Be sure to enter a number of tiles that divides the grid size evenly !!
    *
-   * @param window The main window
+   * @param window     The main window
    * @param squareSide The grid side size
    * @param numberTile The number of tiles needed on one side to cover the surface of the grid
    */
@@ -27,8 +27,8 @@ class Grid (val window: FunGraphics, val squareSide: Int, val numberTile: Int, v
     var tileRaw: Int = 0
     var tileCollumn: Int = 0
 
-    for(x <- 0 until squareSide by tileSide){
-      for(y <- 0 until squareSide by tileSide){
+    for (x <- 0 until squareSide by tileSide) {
+      for (y <- 0 until squareSide by tileSide) {
         window.drawRect(x + positionX, y + positionY, tileSide, tileSide)
         gridOfTile(tileRaw)(tileCollumn) = new Tile(tileSide, false, x + positionX, y + positionY)
 
@@ -37,6 +37,61 @@ class Grid (val window: FunGraphics, val squareSide: Int, val numberTile: Int, v
 
       tileRaw += 1
       tileCollumn = 0
+    }
+  }
+
+  /**
+   * create a method that defines the position of the walls
+   *
+   * @param row
+   * @param col
+   * @param width
+   * @param height
+   */
+  def createWall(row: Int, col: Int, width: Int, height: Int): Unit = {
+    if (row + width <= numberTile && col + height <= numberTile && row >= 0 && col >= 0 && width > 0 && height > 0) {
+      if (row == 0 || col == 0 || row == numberTile - 1 || col == numberTile - 1) { // j'ai ajouté une condition pour distinguer les murs internes des externes avec la couleur
+        window.setColor((Color.BLACK))
+      }
+      else {
+        window.setColor((Color.DARK_GRAY))
+
+      }
+
+      window.drawFillRect(gridOfTile(row)(col).posX, gridOfTile(row)(col).posY, tileSide * width, tileSide * height)
+
+
+      for (x <- row until (row + width)) { // j'ai modifié la borne car si on veut dessiner des murs à partir d'une certaine position il faut additioner la position de départ avec la largeur voulue
+        for (y <- col until (col + height)) {
+          gridOfTile(x)(y).isBlocked = true
+        }
+      }
+    }
+
+
+  }
+
+  /**
+   * On crée aussi une méthode pour faire les chemin notamment pour les entrées le reste sera par opposition un chemin à voir si
+   * on fait plusieurs murs ou on met une entrée
+   * @param row
+   * @param col
+   * @param width
+   * @param height
+   */
+  def createPath(row: Int, col: Int, width: Int, height: Int): Unit = {
+    if (row + width <= numberTile && col + height <= numberTile && row >= 0 && col >= 0 && width > 0 && height > 0) {
+
+      window.setColor((Color.lightGray))
+      window.drawFillRect(gridOfTile(row)(col).posX, gridOfTile(row)(col).posY, tileSide * width, tileSide * height)
+
+
+      for (x <- row until (row + width)) {
+        for (y <- col until (col + height)) {
+          gridOfTile(x)(y).isBlocked = false
+        }
+
+      }
     }
   }
 }
