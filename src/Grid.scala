@@ -99,7 +99,7 @@ class Grid(val window: FunGraphics, val squareSide: Int, val numberTile: Int, va
     var display: String =""
     for (i<-gridOfTile.indices) {
       for(j<-gridOfTile(i).indices){
-        if (gridOfTile (i)(j).isBlocked == true){
+        if (gridOfTile (j)(i).isBlocked == true){
           display+= " X "
         }
         else {
