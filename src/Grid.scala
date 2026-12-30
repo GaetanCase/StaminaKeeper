@@ -72,29 +72,11 @@ class Grid(val window: FunGraphics, val squareSide: Int, val numberTile: Int, va
 
   }
 
-  /**
-   * On crée aussi une méthode pour faire les chemin notamment pour les entrées le reste sera par opposition un chemin à voir si
-   * on fait plusieurs murs ou on met une entrée
-   * @param row
-   * @param col
-   * @param width
-   * @param height
-   */
-  def createPath(row: Int, col: Int, width: Int, height: Int): Unit = {
-    if (row + width <= numberTile && col + height <= numberTile && row >= 0 && col >= 0 && width > 0 && height > 0) {
-
-      window.setColor((Color.lightGray))
-      window.drawFillRect(gridOfTile(row)(col).posX, gridOfTile(row)(col).posY, tileSide * width, tileSide * height)
-
-
-      for (x <- row until (row + width)) {
-        for (y <- col until (col + height)) {
-          gridOfTile(x)(y).isBlocked = false
-        }
-
-      }
-    }
+  def createCoin (row: Int, col: Int, width: Int, height: Int): Unit = {
+    window.setColor(Color.green)
   }
+
+
  // en m'inspirant du Theater
   override def toString(): String ={
     var display: String =""

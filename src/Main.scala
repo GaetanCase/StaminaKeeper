@@ -15,8 +15,8 @@ object Main extends App {
   //val grid: Grid = new Grid(mainWindow)
 
   // test second constructor
-  val gridSize: Int = 800
-  val numberTile: Int = 20
+  val gridSize: Int = 840
+  val numberTile: Int = 21
   val tileSide: Int = gridSize / numberTile
 
   val grid: Grid = new Grid(mainWindow, gridSize, numberTile, tileSide)
@@ -24,10 +24,20 @@ object Main extends App {
   grid.gridOfTile(0)(2).isBlocked = true
 
   // borderWalls
-  grid.createWall(0, 0, 20, 1)
-  grid.createWall(0, 0, 1, 20)
-  grid.createWall(0, 19, 20, 1)
-  grid.createWall(19, 0, 1, 20)
+  grid.createWall(0, 0, 10, 1)
+  grid.createWall(11, 0, 10, 1)
+
+  grid.createWall(0, 0, 1, 10)
+  grid.createWall(0, 11, 1, 10)
+
+
+  grid.createWall(20, 0, 1, 10)
+  grid.createWall(20, 11, 1, 10)
+
+  grid.createWall(0, 20, 10, 1)
+  grid.createWall(11, 20, 10, 1)
+
+
 
   // insideWalls
   grid.createWall(2, 3, 5, 1)
@@ -47,17 +57,20 @@ object Main extends App {
   grid.createWall(16, 14, 1, 4)
   grid.createWall(9, 15, 4, 1)
   grid.createWall(5, 17, 4, 1)
+  grid.createWall(18, 5, 1, 1)
 
 
-  grid.createPath(0, 10, 1, 1)
-  grid.createPath(10, 0, 1, 1)
-  grid.createPath(9, 19, 1, 1)
-  grid.createPath(19, 9, 1, 1)
+
+
 
 
   println(grid.gridOfTile(0)(9).isBlocked)
   println(grid.gridOfTile(2)(3).isBlocked)
 
+  val coinDiam = 20
+  val coinPos = grid.gridOfTile(7)(1)
+  val coin: Coin  = new Coin(mainWindow,coinDiam,coinPos, true)
+  coin.drawCoin(coinPos)
 
 
   val playerDiam = 20
